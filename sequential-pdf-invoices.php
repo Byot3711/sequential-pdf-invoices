@@ -63,6 +63,24 @@ if ( file_exists( $wpi_autoload ) ) {
 }
 
 /**
+ * Declares compatibility with WooCommerce's High-Performance Order Storage
+ * (custom order tables). The plugin already branches for both storage modes
+ * throughout (OrderActions, uninstall.php), so this just makes that support
+ * explicit to WooCommerce and to the Plugin Check / WooCommerce.org review.
+ *
+ * @return void
+ */
+function wpi_declare_hpos_compatibility(): void {
+	if ( ! class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		return;
+	}
+
+	\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', WPI_FILE, true );
+}
+
+add_action( 'before_woocommerce_init', __NAMESPACE__ . '\\wpi_declare_hpos_compatibility' );
+
+/**
  * Boots the plugin once WooCommerce is available.
  *
  * @return void
