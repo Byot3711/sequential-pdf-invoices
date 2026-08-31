@@ -6,7 +6,7 @@ Tested up to: 7.0
 Requires PHP: 7.4
 WC requires at least: 6.0
 WC tested up to: 9.5
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,6 +57,14 @@ Yes. Copy `templates/invoice.php` to `yourtheme/woo-pdf-invoice/invoice.php` and
 Numbers are assigned sequentially and never reused. The counter is stored independently of settings, so changing the format does not reset the sequence.
 
 == Changelog ==
+
+= 1.0.1 =
+* Security: disabled dompdf's remote resource fetching to close an SSRF vector reachable through the invoice footer.
+* Fix: sequential invoice numbers are now assigned atomically, preventing duplicates under concurrent order processing.
+* Fix: a missing class import caused activation to fail with a fatal error.
+* WooCommerce: declared compatibility with High-Performance Order Storage (custom order tables).
+* Confirmed compatibility with WordPress 7.1.
+* Added a project coding standard (phpcs.xml.dist) and brought the codebase into full compliance with it.
 
 = 1.0.0 =
 * Initial release.
