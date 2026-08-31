@@ -83,7 +83,7 @@ final class OrderActions {
 
 		// Order edit meta box.
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
-		add_action( 'woocommerce_process_shop_order_meta', array( $this, 'save_meta_box' ), 10, 2 );
+		add_action( 'woocommerce_process_shop_order_meta', array( $this, 'save_meta_box' ) );
 
 		// AJAX delete.
 		add_action( 'wp_ajax_wpi_delete_invoice', array( $this, 'ajax_delete' ) );
@@ -214,7 +214,7 @@ final class OrderActions {
 
 			if ( $order ) {
 				$this->repository->get_or_create( $order );
-				$count++;
+				++$count;
 			}
 		}
 
@@ -329,11 +329,10 @@ final class OrderActions {
 	 * Persists the manually entered invoice number on order save.
 	 *
 	 * @param int|string $order_id Order ID.
-	 * @param mixed      $post     Post or order object.
 	 *
 	 * @return void
 	 */
-	public function save_meta_box( $order_id, $post = null ): void {
+	public function save_meta_box( $order_id ): void {
 		$nonce = isset( $_POST['wpi_invoice_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['wpi_invoice_nonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
 		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::NONCE ) ) {

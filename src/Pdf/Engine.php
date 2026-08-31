@@ -1,6 +1,6 @@
 <?php
 /**
- * dompdf wrapper: renders HTML into PDF bytes.
+ * Dompdf wrapper: renders HTML into PDF bytes.
  *
  * @package WooPdfInvoice
  */

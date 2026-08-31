@@ -130,17 +130,32 @@ $city_line   = trim( $company['postcode'] . ' ' . $company['city'] );
 		<tr>
 			<td>
 				<div class="company-block">
-					<?php if ( '' !== $company['address'] ) : ?><?php echo esc_html( $company['address'] ); ?><br /><?php endif; ?>
-					<?php if ( '' !== $city_line ) : ?><?php echo esc_html( $city_line ); ?><br /><?php endif; ?>
-					<?php if ( '' !== $company['country'] ) : ?><?php echo esc_html( $company['country'] ); ?><br /><?php endif; ?>
+					<?php
+					if ( '' !== $company['address'] ) :
+						?>
+						<?php echo esc_html( $company['address'] ); ?><br /><?php endif; ?>
+					<?php
+					if ( '' !== $city_line ) :
+						?>
+						<?php echo esc_html( $city_line ); ?><br /><?php endif; ?>
+					<?php
+					if ( '' !== $company['country'] ) :
+						?>
+						<?php echo esc_html( $company['country'] ); ?><br /><?php endif; ?>
 					<?php if ( '' !== $company['tax_id'] ) : ?>
 						<?php echo esc_html__( 'VAT / CUI', 'sequential-pdf-invoices' ); ?>: <?php echo esc_html( $company['tax_id'] ); ?><br />
 					<?php endif; ?>
 					<?php if ( '' !== $company['reg_no'] ) : ?>
 						<?php echo esc_html__( 'Reg. no.', 'sequential-pdf-invoices' ); ?>: <?php echo esc_html( $company['reg_no'] ); ?><br />
 					<?php endif; ?>
-					<?php if ( '' !== $company['email'] ) : ?><?php echo esc_html( $company['email'] ); ?><br /><?php endif; ?>
-					<?php if ( '' !== $company['phone'] ) : ?><?php echo esc_html( $company['phone'] ); ?><?php endif; ?>
+					<?php
+					if ( '' !== $company['email'] ) :
+						?>
+						<?php echo esc_html( $company['email'] ); ?><br /><?php endif; ?>
+					<?php
+					if ( '' !== $company['phone'] ) :
+						?>
+						<?php echo esc_html( $company['phone'] ); ?><?php endif; ?>
 				</div>
 			</td>
 			<td>

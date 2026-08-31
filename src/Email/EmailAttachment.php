@@ -74,29 +74,28 @@ final class EmailAttachment {
 	 * @return void
 	 */
 	public function register_hooks(): void {
-		add_filter( 'woocommerce_email_attachments', array( $this, 'attach' ), 10, 4 );
+		add_filter( 'woocommerce_email_attachments', array( $this, 'attach' ), 10, 3 );
 	}
 
 	/**
 	 * Attaches the invoice PDF to the configured emails.
 	 *
-	 * @param array     $attachments Existing attachment paths.
-	 * @param string    $email_id    Email ID.
-	 * @param mixed     $object      Email object (WC_Order for customer emails).
-	 * @param \WC_Email $email       Email instance.
+	 * @param array  $attachments Existing attachment paths.
+	 * @param string $email_id    Email ID.
+	 * @param mixed  $order       Email object (WC_Order for customer emails).
 	 *
 	 * @return array
 	 */
-	public function attach( array $attachments, string $email_id, $object, $email = null ): array {
+	public function attach( array $attachments, string $email_id, $order ): array {
 		$enabled = (array) Settings::value( 'attach_emails', array() );
 
-		if ( ! in_array( $email_id, $enabled, true ) || ! $object instanceof WC_Order ) {
+		if ( ! in_array( $email_id, $enabled, true ) || ! $order instanceof WC_Order ) {
 			return $attachments;
 		}
 
 		try {
-			$invoice = $this->repository->get_or_create( $object );
-			$html    = $this->renderer->render( $object, $invoice );
+			$invoice = $this->repository->get_or_create( $order );
+			$html    = $this->renderer->render( $order, $invoice );
 			$pdf     = $this->engine->generate( $html );
 		} catch ( \Throwable $e ) {
 			$this->log( $email_id, $e->getMessage() );
@@ -104,7 +103,7 @@ final class EmailAttachment {
 			return $attachments;
 		}
 
-		$filename = sanitize_file_name( sprintf( 'invoice-%s-%d.pdf', $invoice->number(), $object->get_id() ) );
+		$filename = sanitize_file_name( sprintf( 'invoice-%s-%d.pdf', $invoice->number(), $order->get_id() ) );
 		$path     = $this->write_temp( $pdf, $filename );
 
 		if ( '' !== $path ) {
@@ -156,7 +155,7 @@ final class EmailAttachment {
 			static function (): void {
 				foreach ( self::$temp_files as $file ) {
 					if ( is_string( $file ) && is_file( $file ) ) {
-						@unlink( $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+						wp_delete_file( $file );
 					}
 				}
 
