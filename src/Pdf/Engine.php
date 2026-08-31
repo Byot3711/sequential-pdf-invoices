@@ -56,7 +56,10 @@ final class Engine {
 		$orientation = $orientation ?? ( $settings['pdf_orientation'] ?? 'portrait' );
 
 		$options = new Options();
-		$options->set( 'isRemoteEnabled', true );
+		// Remote fetching stays off: the logo is already inlined as a data URI
+		// (Renderer::logo_data_uri()), so enabling it would only let admin-editable
+		// HTML (e.g. the invoice footer) make the server fetch arbitrary URLs.
+		$options->set( 'isRemoteEnabled', false );
 		$options->set( 'isHtml5ParserEnabled', true );
 		$options->set( 'defaultFont', 'DejaVu Sans' );
 		$options->set( 'defaultMediaType', 'print' );
