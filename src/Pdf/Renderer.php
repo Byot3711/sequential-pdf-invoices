@@ -211,17 +211,17 @@ final class Renderer {
 	 */
 	private function company( array $settings ): array {
 		return array(
-			'name'      => (string) ( $settings['company_name'] ?? '' ),
-			'address'   => (string) ( $settings['company_address'] ?? '' ),
-			'city'      => (string) ( $settings['company_city'] ?? '' ),
-			'postcode'  => (string) ( $settings['company_postcode'] ?? '' ),
-			'country'   => (string) ( $settings['company_country'] ?? '' ),
-			'tax_id'    => (string) ( $settings['company_tax_id'] ?? '' ),
-			'reg_no'    => (string) ( $settings['company_reg_no'] ?? '' ),
-			'email'     => (string) ( $settings['company_email'] ?? '' ),
-			'phone'     => (string) ( $settings['company_phone'] ?? '' ),
-			'bank'      => (string) ( $settings['company_bank'] ?? '' ),
-			'iban'      => (string) ( $settings['company_iban'] ?? '' ),
+			'name'     => (string) ( $settings['company_name'] ?? '' ),
+			'address'  => (string) ( $settings['company_address'] ?? '' ),
+			'city'     => (string) ( $settings['company_city'] ?? '' ),
+			'postcode' => (string) ( $settings['company_postcode'] ?? '' ),
+			'country'  => (string) ( $settings['company_country'] ?? '' ),
+			'tax_id'   => (string) ( $settings['company_tax_id'] ?? '' ),
+			'reg_no'   => (string) ( $settings['company_reg_no'] ?? '' ),
+			'email'    => (string) ( $settings['company_email'] ?? '' ),
+			'phone'    => (string) ( $settings['company_phone'] ?? '' ),
+			'bank'     => (string) ( $settings['company_bank'] ?? '' ),
+			'iban'     => (string) ( $settings['company_iban'] ?? '' ),
 		);
 	}
 
@@ -414,6 +414,6 @@ final class Renderer {
 			return '';
 		}
 
-		return 'data:' . $mime . ';base64,' . base64_encode( $bytes );
+		return 'data:' . $mime . ';base64,' . base64_encode( $bytes ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- building an <img> data URI, not obfuscating code.
 	}
 }

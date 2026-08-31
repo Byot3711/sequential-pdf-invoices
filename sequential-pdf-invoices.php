@@ -45,14 +45,14 @@ if ( file_exists( $wpi_autoload ) ) {
 	 * vendor/ is missing. PDF generation will be unavailable in that case.
 	 */
 	spl_autoload_register(
-		static function ( string $class ): void {
+		static function ( string $class_name ): void {
 			$prefix = __NAMESPACE__ . '\\';
 
-			if ( 0 !== strncmp( $class, $prefix, strlen( $prefix ) ) ) {
+			if ( 0 !== strncmp( $class_name, $prefix, strlen( $prefix ) ) ) {
 				return;
 			}
 
-			$relative = substr( $class, strlen( $prefix ) );
+			$relative = substr( $class_name, strlen( $prefix ) );
 			$file     = WPI_PATH . 'src/' . str_replace( '\\', '/', $relative ) . '.php';
 
 			if ( is_readable( $file ) ) {
@@ -86,5 +86,5 @@ function wpi_boot(): void {
 
 add_action( 'plugins_loaded', __NAMESPACE__ . '\\wpi_boot', 20 );
 
-register_activation_hook( __FILE__, [ Installer::class, 'activate' ] );
-register_deactivation_hook( __FILE__, [ Installer::class, 'deactivate' ] );
+register_activation_hook( __FILE__, array( Installer::class, 'activate' ) );
+register_deactivation_hook( __FILE__, array( Installer::class, 'deactivate' ) );

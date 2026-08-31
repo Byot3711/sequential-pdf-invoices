@@ -42,27 +42,27 @@ final class Settings {
 	 */
 	public static function defaults(): array {
 		return array(
-			'company_name'      => '',
-			'company_address'   => '',
-			'company_city'      => '',
-			'company_postcode'  => '',
-			'company_country'   => '',
-			'company_tax_id'    => '',
-			'company_reg_no'    => '',
-			'company_email'     => '',
-			'company_phone'     => '',
-			'company_bank'      => '',
-			'company_iban'      => '',
-			'company_logo'      => 0,
-			'invoice_prefix'    => 'F-',
-			'invoice_suffix'    => '',
-			'invoice_padding'   => 4,
-			'invoice_due_days'  => 15,
-			'invoice_footer'    => '',
-			'tax_label'         => __( 'VAT', 'sequential-pdf-invoices' ),
-			'pdf_paper_size'    => 'A4',
-			'pdf_orientation'   => 'portrait',
-			'attach_emails'     => array( 'customer_processing_order', 'customer_completed_order' ),
+			'company_name'     => '',
+			'company_address'  => '',
+			'company_city'     => '',
+			'company_postcode' => '',
+			'company_country'  => '',
+			'company_tax_id'   => '',
+			'company_reg_no'   => '',
+			'company_email'    => '',
+			'company_phone'    => '',
+			'company_bank'     => '',
+			'company_iban'     => '',
+			'company_logo'     => 0,
+			'invoice_prefix'   => 'F-',
+			'invoice_suffix'   => '',
+			'invoice_padding'  => 4,
+			'invoice_due_days' => 15,
+			'invoice_footer'   => '',
+			'tax_label'        => __( 'VAT', 'sequential-pdf-invoices' ),
+			'pdf_paper_size'   => 'A4',
+			'pdf_orientation'  => 'portrait',
+			'attach_emails'    => array( 'customer_processing_order', 'customer_completed_order' ),
 		);
 	}
 
@@ -84,15 +84,15 @@ final class Settings {
 	/**
 	 * Returns a single setting value.
 	 *
-	 * @param string $key     Setting key.
-	 * @param mixed  $default Fallback value.
+	 * @param string $key           Setting key.
+	 * @param mixed  $fallback_value Fallback value.
 	 *
 	 * @return mixed
 	 */
-	public static function value( string $key, $default = null ) {
+	public static function value( string $key, $fallback_value = null ) {
 		$all = self::get();
 
-		return $all[ $key ] ?? $default;
+		return $all[ $key ] ?? $fallback_value;
 	}
 
 	/**
@@ -230,17 +230,17 @@ final class Settings {
 	 */
 	private function add_fields(): void {
 		$texts = array(
-			'company_name'      => array( 'wpi_company', __( 'Company name', 'sequential-pdf-invoices' ) ),
-			'company_address'   => array( 'wpi_company', __( 'Address', 'sequential-pdf-invoices' ) ),
-			'company_city'      => array( 'wpi_company', __( 'City', 'sequential-pdf-invoices' ) ),
-			'company_postcode'  => array( 'wpi_company', __( 'Postcode', 'sequential-pdf-invoices' ) ),
-			'company_country'   => array( 'wpi_company', __( 'Country', 'sequential-pdf-invoices' ) ),
-			'company_tax_id'    => array( 'wpi_company', __( 'Tax ID / VAT (CUI)', 'sequential-pdf-invoices' ) ),
-			'company_reg_no'    => array( 'wpi_company', __( 'Trade register no.', 'sequential-pdf-invoices' ) ),
-			'company_email'     => array( 'wpi_company', __( 'Email', 'sequential-pdf-invoices' ) ),
-			'company_phone'     => array( 'wpi_company', __( 'Phone', 'sequential-pdf-invoices' ) ),
-			'company_bank'      => array( 'wpi_company', __( 'Bank', 'sequential-pdf-invoices' ) ),
-			'company_iban'      => array( 'wpi_company', __( 'IBAN', 'sequential-pdf-invoices' ) ),
+			'company_name'     => array( 'wpi_company', __( 'Company name', 'sequential-pdf-invoices' ) ),
+			'company_address'  => array( 'wpi_company', __( 'Address', 'sequential-pdf-invoices' ) ),
+			'company_city'     => array( 'wpi_company', __( 'City', 'sequential-pdf-invoices' ) ),
+			'company_postcode' => array( 'wpi_company', __( 'Postcode', 'sequential-pdf-invoices' ) ),
+			'company_country'  => array( 'wpi_company', __( 'Country', 'sequential-pdf-invoices' ) ),
+			'company_tax_id'   => array( 'wpi_company', __( 'Tax ID / VAT (CUI)', 'sequential-pdf-invoices' ) ),
+			'company_reg_no'   => array( 'wpi_company', __( 'Trade register no.', 'sequential-pdf-invoices' ) ),
+			'company_email'    => array( 'wpi_company', __( 'Email', 'sequential-pdf-invoices' ) ),
+			'company_phone'    => array( 'wpi_company', __( 'Phone', 'sequential-pdf-invoices' ) ),
+			'company_bank'     => array( 'wpi_company', __( 'Bank', 'sequential-pdf-invoices' ) ),
+			'company_iban'     => array( 'wpi_company', __( 'IBAN', 'sequential-pdf-invoices' ) ),
 		);
 
 		foreach ( $texts as $key => $cfg ) {
@@ -272,7 +272,10 @@ final class Settings {
 			array( $this, 'field_text' ),
 			self::PAGE,
 			'wpi_numbering',
-			array( 'label_for' => 'invoice_prefix', 'key' => 'invoice_prefix' )
+			array(
+				'label_for' => 'invoice_prefix',
+				'key'       => 'invoice_prefix',
+			)
 		);
 
 		add_settings_field(
@@ -281,7 +284,10 @@ final class Settings {
 			array( $this, 'field_text' ),
 			self::PAGE,
 			'wpi_numbering',
-			array( 'label_for' => 'invoice_suffix', 'key' => 'invoice_suffix' )
+			array(
+				'label_for' => 'invoice_suffix',
+				'key'       => 'invoice_suffix',
+			)
 		);
 
 		add_settings_field(
@@ -354,7 +360,10 @@ final class Settings {
 			array( $this, 'field_text' ),
 			self::PAGE,
 			'wpi_pdf',
-			array( 'label_for' => 'tax_label', 'key' => 'tax_label' )
+			array(
+				'label_for' => 'tax_label',
+				'key'       => 'tax_label',
+			)
 		);
 
 		add_settings_field(
@@ -597,11 +606,11 @@ final class Settings {
 			$output[ $key ] = sanitize_text_field( (string) ( $input[ $key ] ?? '' ) );
 		}
 
-		$output['company_email'] = sanitize_email( $output['company_email'] );
-		$output['company_logo']  = absint( $input['company_logo'] ?? 0 );
-		$output['invoice_padding'] = min( 12, max( 1, absint( $input['invoice_padding'] ?? 4 ) ) );
+		$output['company_email']    = sanitize_email( $output['company_email'] );
+		$output['company_logo']     = absint( $input['company_logo'] ?? 0 );
+		$output['invoice_padding']  = min( 12, max( 1, absint( $input['invoice_padding'] ?? 4 ) ) );
 		$output['invoice_due_days'] = min( 365, max( 0, absint( $input['invoice_due_days'] ?? 15 ) ) );
-		$output['invoice_footer'] = wp_kses_post( (string) ( $input['invoice_footer'] ?? '' ) );
+		$output['invoice_footer']   = wp_kses_post( (string) ( $input['invoice_footer'] ?? '' ) );
 
 		$output['pdf_paper_size'] = in_array( $input['pdf_paper_size'] ?? '', array( 'A4', 'A5', 'Letter', 'Legal' ), true )
 			? sanitize_key( $input['pdf_paper_size'] )

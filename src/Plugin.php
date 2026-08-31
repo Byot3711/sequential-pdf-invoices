@@ -55,7 +55,7 @@ final class Plugin {
 	private InvoiceRepository $invoice_repository;
 
 	/**
-	 * dompdf wrapper.
+	 * Dompdf wrapper.
 	 *
 	 * @var Engine
 	 */
@@ -113,15 +113,15 @@ final class Plugin {
 	 * Private constructor: build the dependency graph.
 	 */
 	private function __construct() {
-		$this->settings            = new Settings();
-		$this->number_generator    = new NumberGenerator();
-		$this->invoice_repository  = new InvoiceRepository( $this->number_generator );
-		$this->pdf_engine          = new Engine();
-		$this->renderer            = new Renderer();
-		$this->download            = new Download( $this->invoice_repository, $this->renderer, $this->pdf_engine );
-		$this->order_actions       = new OrderActions( $this->invoice_repository );
-		$this->my_account          = new MyAccount( $this->invoice_repository );
-		$this->email_attachment    = new EmailAttachment( $this->invoice_repository, $this->renderer, $this->pdf_engine );
+		$this->settings           = new Settings();
+		$this->number_generator   = new NumberGenerator();
+		$this->invoice_repository = new InvoiceRepository( $this->number_generator );
+		$this->pdf_engine         = new Engine();
+		$this->renderer           = new Renderer();
+		$this->download           = new Download( $this->invoice_repository, $this->renderer, $this->pdf_engine );
+		$this->order_actions      = new OrderActions( $this->invoice_repository );
+		$this->my_account         = new MyAccount( $this->invoice_repository );
+		$this->email_attachment   = new EmailAttachment( $this->invoice_repository, $this->renderer, $this->pdf_engine );
 	}
 
 	/**
