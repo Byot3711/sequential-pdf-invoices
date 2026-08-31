@@ -2,7 +2,7 @@
     "name": "woo-pdf-invoice/woo-pdf-invoice",
     "description": "Professional, sequential PDF invoices for WooCommerce orders.",
     "type": "wordpress-plugin",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=7.4",
